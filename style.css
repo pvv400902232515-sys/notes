@@ -1,0 +1,307 @@
+/* ===== Base & Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+.dark-theme {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* ===== Layout ===== */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ===== Header (одна линия: заголовок, поиск, кнопка темы) ===== */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #3b82f6;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-wrapper {
+  flex: 1;
+  max-width: 500px;
+  position: relative;
+  min-width: 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+.search-input:focus {
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  padding: 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* ===== Create Section ===== */
+.create-section {
+  margin-bottom: 28px;
+}
+
+.create-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.dark-theme .create-card {
+  background: #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.color-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ===== Color Circles - добавлены фоновые цвета ===== */
+.color-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform 0.2s, border-color 0.2s;
+  background-color: transparent;
+  flex-shrink: 0;
+}
+
+/* Фоновые цвета для каждого кружка по data-color */
+.color-circle[data-color="#fef08a"] { background-color: #fef08a; }
+.color-circle[data-color="#a7f3d0"] { background-color: #a7f3d0; }
+.color-circle[data-color="#bfdbfe"] { background-color: #bfdbfe; }
+.color-circle[data-color="#fbcfe8"] { background-color: #fbcfe8; }
+.color-circle[data-color="#e5e7eb"] { background-color: #e5e7eb; }
+
+.color-circle:hover {
+  transform: scale(1.1);
+}
+
+.color-circle.active {
+  border-color: #3b82f6;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px #e2e8f0;
+}
+
+/* ===== Form inputs ===== */
+#note-form input,
+#note-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  font-family: inherit;
+}
+
+#note-form input:focus,
+#note-form textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+#note-form textarea {
+  resize: vertical;
+}
+
+#note-form .add-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#note-form .add-btn:hover {
+  background: #2563eb;
+}
+
+/* ===== Notes List ===== */
+.notes-section {
+  margin-top: 8px;
+}
+
+.notes-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #3b82f6;
+}
+
+.notes-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* ===== Note Card ===== */
+.note-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dark-theme .note-card {
+  background: #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.dark-theme .note-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.note-card.pinned {
+  outline: 3px solid #f59e0b;
+}
+
+.note-card .note-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.note-card .note-content {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-break: break-word;
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+.note-card .note-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.note-card .tag {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+.note-card .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.actions-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.note-card .btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.note-card .btn-pin {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.note-card .btn-edit {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.note-card .btn-delete {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* Значок закрепления */
+.pinned-badge {
+  display: inline-block;
+  color: #f59e0b;
+  font-size: 0.9rem;
+  margin-right: 6px;
+}
+
+/* ===== Theme toggle icons ===== */
+.icon.sun { display: block; }
+.icon.moon { display: none; }
+
+.dark-theme .icon.sun { display: none; }
+.dark-theme .icon.moon { display: block; }

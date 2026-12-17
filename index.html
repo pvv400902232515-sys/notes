@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заметки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">Заметки</div>
+      <div class="search-wrapper">
+        <input type="text" id="search-input" class="search-input" placeholder="Поиск по заметкам...">
+      </div>
+      <button id="theme-toggle" class="theme-toggle" title="Сменить тему">
+        <span class="icon sun">&#9728;</span>
+        <span class="icon moon">&#9790;</span>
+      </button>
+    </header>
+
+    <section class="create-section">
+      <div class="create-card">
+        <form id="note-form">
+          <div class="color-picker">
+            <label for="color-label">Цвет карточки:</label>
+            <div class="color-circle active" data-color="#fef08a" title="Жёлтый"></div>
+            <div class="color-circle" data-color="#a7f3d0" title="Зелёный"></div>
+            <div class="color-circle" data-color="#bfdbfe" title="Голубой"></div>
+            <div class="color-circle" data-color="#fbcfe8" title="Розовый"></div>
+            <div class="color-circle" data-color="#e5e7eb" title="Серый"></div>
+          </div>
+
+          <input type="text" id="note-title" placeholder="Название" required>
+          <textarea id="note-content" rows="4" placeholder="Текст заметки"></textarea>
+          <input type="text" id="note-tags" placeholder="Теги через пробел (например: работа идея)">
+
+          <button type="submit" class="add-btn">Добавить заметку</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <h2 class="notes-title">Мои заметки</h2>
+      <ul id="notes-list" class="notes-grid"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
